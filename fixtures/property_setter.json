@@ -1,0 +1,34 @@
+[
+ {
+  "default_value": null,
+  "doc_type": "Sales Invoice Item",
+  "docstatus": 0,
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "is_zero_rated",
+  "is_system_generated": 0,
+  "modified": "2024-12-26 16:08:50.842686",
+  "module": "Farmex Finance",
+  "name": "Sales Invoice Item-is_zero_rated-fetch_if_empty",
+  "property": "fetch_if_empty",
+  "property_type": "Check",
+  "row_name": null,
+  "value": "1"
+ },
+ {
+  "default_value": null,
+  "doc_type": "Sales Invoice Item",
+  "docstatus": 0,
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "is_exempt",
+  "is_system_generated": 0,
+  "modified": "2024-12-26 16:08:43.119052",
+  "module": "Farmex Finance",
+  "name": "Sales Invoice Item-is_exempt-fetch_if_empty",
+  "property": "fetch_if_empty",
+  "property_type": "Check",
+  "row_name": null,
+  "value": "1"
+ }
+]

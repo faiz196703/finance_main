@@ -1,0 +1,104 @@
+<style>
+    body {
+        font-family: "Helvetica", "Arial", sans-serif;
+        color: #333;
+        margin: 20px;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .header h2 {
+        margin: 0;
+        font-size: 22px;
+        color: #2e4053;
+    }
+
+    .header h3 {
+        margin: 5px 0 10px;
+        font-size: 18px;
+        color: #34495e;
+    }
+
+    .header p {
+        margin: 2px 0;
+        font-size: 13px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    th {
+        background-color: #f2f2f2;
+        text-align: left;
+        border-bottom: 2px solid #ccc;
+        padding: 8px;
+    }
+
+    td {
+        border-bottom: 1px solid #ddd;
+        padding: 8px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #fbfbfb;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    .footer {
+        margin-top: 40px;
+        font-size: 12px;
+    }
+
+    .footer p {
+        margin: 4px 0;
+    }
+</style>
+
+<div class="header">
+    <h2>{{ company }}</h2>
+    <h3>Outstanding Invoice Summary</h3>
+    <p><strong>Customer:</strong> {{ customer }}</p>
+    <p><strong>Period:</strong> {{ from_date }} to {{ to_date }}</p>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Invoice</th>
+            <th>Posting Date</th>
+            <th>Due Date</th>
+            <th>Grand Total</th>
+            <th>Paid</th>
+            <th>Outstanding</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for inv in invoices %}
+        <tr>
+            <td>{{ inv.name }}</td>
+            <td>{{ inv.posting_date }}</td>
+            <td>{{ inv.due_date }}</td>
+            <td>{{ frappe.format(inv.grand_total, {'fieldtype': 'Currency'}) }}</td>
+            <td>{{ frappe.format(inv.grand_total - inv.outstanding_amount, {'fieldtype': 'Currency'}) }}</td>
+            <td>{{ frappe.format(inv.outstanding_amount, {'fieldtype': 'Currency'}) }}</td>
+            <td>{{ inv.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="footer">
+    <p><strong>Printed by:</strong> {{ frappe.session.user }}</p>
+    <p><strong>Print Date:</strong> {{ frappe.utils.formatdate(frappe.utils.nowdate()) }}</p>
+</div>

@@ -1,0 +1,141 @@
+{
+ "actions": [],
+ "autoname": "format:{from_number}-{to_number}",
+ "creation": "2024-12-03 08:44:14.556521",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "name_of_cheque_book",
+  "no_of_cheques",
+  "available_cheques",
+  "bank_account",
+  "column_break_qebz",
+  "from_number",
+  "to_number",
+  "last_cheque_no",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "name_of_cheque_book",
+   "fieldtype": "Data",
+   "label": "Name Of Cheque Book",
+   "reqd": 1
+  },
+  {
+   "fieldname": "no_of_cheques",
+   "fieldtype": "Int",
+   "label": "No Of Cheques",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "available_cheques",
+   "fieldtype": "Int",
+   "label": "Available No Of Cheques",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "last_cheque_no",
+   "fieldtype": "Int",
+   "label": "Last Cheque No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_qebz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "From Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_number",
+   "fieldtype": "Data",
+   "label": "To Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Cheque Book Manager",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank Account",
+   "link_filters": "[[\"Account\",\"account_type\",\"=\",\"Bank\"]]",
+   "options": "Account",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2024-12-19 12:42:55.088949",
+ "modified_by": "Administrator",
+ "module": "Farmex Finance",
+ "name": "Cheque Book Manager",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
